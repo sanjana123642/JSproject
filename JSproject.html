@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Interest Calculator</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #667eea, #43cea2);
+}
+
+.container {
+    background: white;
+    width: 360px;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: 600;
+    font-size: 14px;
+    color: #555;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    margin-top: 6px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 5px rgba(102,126,234,0.4);
+    outline: none;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.calculate-btn {
+    background: #667eea;
+    color: white;
+}
+
+.calculate-btn:hover {
+    background: #5563d1;
+}
+
+.reset-btn {
+    background: #e0e0e0;
+}
+
+.reset-btn:hover {
+    background: #d5d5d5;
+}
+
+.result {
+    margin-top: 20px;
+    padding: 14px;
+    background: #f3f9f6;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #2e7d32;
+    display: none;
+}
+
+.error {
+    margin-top: 12px;
+    color: #d32f2f;
+    font-weight: 600;
+    text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Simple Interest Calculator</h2>
+
+    <div class="input-group">
+        <label>Principal (₹)</label>
+        <input type="number" id="principal" placeholder="Enter principal amount" min="0">
+    </div>
+
+    <div class="input-group">
+        <label>Rate of Interest (%)</label>
+        <input type="number" id="rate" placeholder="Enter interest rate" min="0">
+    </div>
+
+    <div class="input-group">
+        <label>Time (Years)</label>
+        <input type="number" id="time" placeholder="Enter time in years" min="0">
+    </div>
+
+    <div class="button-group">
+        <button class="calculate-btn" id="calculateBtn">Calculate</button>
+        <button class="reset-btn" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="result" id="result"></div>
+    <div class="error" id="error"></div>
+</div>
+
+<script>
+const principalInput = document.getElementById("principal");
+const rateInput = document.getElementById("rate");
+const timeInput = document.getElementById("time");
+
+const calculateBtn = document.getElementById("calculateBtn");
+const resetBtn = document.getElementById("resetBtn");
+
+const resultDiv = document.getElementById("result");
+const errorDiv = document.getElementById("error");
+
+// Focus first input on load
+window.onload = () => principalInput.focus();
+
+function calculateSI() {
+
+    const principal = parseFloat(principalInput.value);
+    const rate = parseFloat(rateInput.value);
+    const time = parseFloat(timeInput.value);
+
+    // Check empty fields
+    if (principalInput.value === "" || rateInput.value === "" || timeInput.value === "") {
+        errorDiv.textContent = "All fields are required.";
+        resultDiv.style.display = "none";
+        return;
+    }
+
+    // Check negative values
+    if (principal < 0 || rate < 0 || time < 0) {
+        errorDiv.textContent = "Negative values are not allowed.";
+        resultDiv.style.display = "none";
+        return;
+    }
+
+    errorDiv.textContent = "";
+
+    const simpleInterest = (principal * rate * time) / 100;
+    const totalAmount = principal + simpleInterest;
+
+    resultDiv.style.display = "block";
+    resultDiv.innerHTML = `
+        Simple Interest: ₹${simpleInterest.toFixed(2)} <br>
+        Total Amount: ₹${totalAmount.toFixed(2)}
+    `;
+}
+
+function resetForm() {
+    principalInput.value = "";
+    rateInput.value = "";
+    timeInput.value = "";
+    resultDiv.style.display = "none";
+    errorDiv.textContent = "";
+    principalInput.focus();
+}
+
+calculateBtn.addEventListener("click", calculateSI);
+resetBtn.addEventListener("click", resetForm);
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+        calculateSI();
+    }
+});
+</script>
+
+</body>
+</html>
